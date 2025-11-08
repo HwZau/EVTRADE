@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #6366f1;
+  --primary-700: #4f46e5;
+  --accent: #06b6d4;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial;
+}
+
+/* small utility for placeholder images when not using real media */
+.placeholder {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  width: 100%;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center rounded-md font-medium shadow-sm;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+.btn-primary {
+  @apply bg-[color:var(--primary)] text-white px-4 py-2 hover:bg-[color:var(--primary-700)];
+}
+.btn-ghost {
+  @apply bg-white border text-gray-700 px-3 py-1;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.998);
+}
+.btn:focus {
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+  outline: none;
+}
+
+/* subtle button micro-interaction */
+.btn-ghost:hover {
+  transform: translateY(-2px);
+}
+
+/* Card subtle hover */
+.card-hover {
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(16, 24, 40, 0.08);
+}
+
+/* image reveal animation */
+.img-reveal {
+  opacity: 0;
+  transform: translateY(6px) scale(0.995);
+  transition: all 0.36s ease;
+}
+.img-reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* responsive tweaks */
+@media (max-width: 640px) {
+  .placeholder {
+    height: 120px;
+  }
+}

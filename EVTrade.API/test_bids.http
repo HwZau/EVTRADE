@@ -1,0 +1,19 @@
+@baseUrl = http://localhost:5154/api
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3IiwiZW1haWwiOiJnaWF1QGdtYWlsLmNvbSIsImp0aSI6IjM0N2M3MmRhLWMzNzYtNDI1Ny05NzBlLTRhNWE3MzQ0MDc5OCIsInJvbGUiOiJTZWxsZXIiLCJjcmVhdGVkX2F0IjoiMjAyNS0xMS0wN1QyMzowODozOC4wNTM3NjEwWiIsIm5iZiI6MTc2MjU1NjkxOCwiZXhwIjoxNzYzMTYxNzE4LCJpYXQiOjE3NjI1NTY5MTgsImlzcyI6IkVWVHJhZGUiLCJhdWQiOiJFVlRyYWRlVXNlcnMifQ.E_LKD6i6iCV3t_ob01d2TY2oB3SLRd9xYdK9jt32X2A
+
+### Get highest bid for listing 1
+GET {{baseUrl}}/transaction/listing/1/highest-bid
+Authorization: Bearer {{authToken}}
+
+### Place bid on listing 1
+POST {{baseUrl}}/transaction/bid/1
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "Amount": 50000000
+}
+
+### Get all bids for listing 1
+GET {{baseUrl}}/transaction/listing/1/bids
+Authorization: Bearer {{authToken}}
